@@ -1,0 +1,14 @@
+[project]
+name = "intelligent-resource-planning-and-task-assignment-system"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.10.0"
+dependencies = [
+    "cryptography==36.0.0",
+    "django==4.0.0",
+    "django-cors-headers==3.11.0",
+    "mysqlclient==2.1.0",
+    "pymysql==1.0.2",
+    "whitenoise==6.0.0",
+]

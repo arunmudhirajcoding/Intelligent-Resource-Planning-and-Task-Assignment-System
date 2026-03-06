@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}My Files - Resource System{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">My Uploaded Files</h1>
+    <a href="{% url 'upload_file' %}" class="btn btn-sm btn-outline-primary">
+        <i class="fas fa-plus"></i> Upload New
+    </a>
+</div>
+
+<div class="card mt-4">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>File Name</th>
+                        <th>VM Assigned</th>
+                        <th>Project Type</th>
+                        <th>Size</th>
+                        <th>Status</th>
+                        <th>Upload Date</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for file in files %}
+                    <tr>
+                        <td><strong>{{ file.file_name }}</strong></td>
+                        <td><span class="badge bg-secondary">{{ file.vm.vm_name }}</span></td>
+                        <td>
+                            {% for project in file.user.project_set.all %}
+                            {% if project.vm_assigned == file.vm %}
+                            {{ project.project_type }}
+                            {% endif %}
+                            {% endfor %}
+                        </td>
+                        <td>{{ file.file_size|filesizeformat }}</td>
+                        <td>
+                            {% if file.status == 'pending' %}
+                            <span class="badge bg-warning text-dark">Pending Approval</span>
+                            {% elif file.status == 'approved' %}
+                            <span class="badge bg-success">Approved</span>
+                            {% else %}
+                            <span class="badge bg-danger">Rejected</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ file.upload_time|date:"M d, Y H:i" }}</td>
+                        <td class="text-center">
+                            {% if file.status == 'approved' %}
+                            <a href="{% url 'download_file' file.pk %}" class="btn btn-sm btn-success"
+                                title="Download Decrypted">
+                                <i class="fas fa-download"></i>
+                            </a>
+                            {% else %}
+                            <button class="btn btn-sm btn-secondary disabled" title="Download Restricted">
+                                <i class="fas fa-download"></i>
+                            </button>
+                            {% endif %}
+                            <a href="{% url 'delete_file' file.pk %}" class="btn btn-sm btn-danger"
+                                onclick="return confirm('Are you sure you want to delete this file?')" title="Delete">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center py-4">No files found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

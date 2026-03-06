@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Project Documentation - Intelligent Resource Planning</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', serif;
+            line-height: 1.6;
+            padding: 40px;
+            color: #333;
+        }
+
+        h1,
+        h2,
+        h3 {
+            color: #2c3e50;
+        }
+
+        .chapter {
+            page-break-before: always;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 20px;
+        }
+
+        .index {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background: #eee;
+        }
+
+        .diagram-box {
+            border: 1px dashed #999;
+            padding: 20px;
+            margin: 20px 0;
+            background: #fff;
+            text-align: center;
+            font-style: italic;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1 style="text-align: center;">PROJECT DOCUMENTATION</h1>
+    <h2 style="text-align: center;">Intelligent Resource Planning and Task Assignment System</h2>
+
+    <div class="chapter index">
+        <h2>INDEX</h2>
+        <table>
+            <tr>
+                <th>CONTENTS</th>
+                <th>Page No</th>
+            </tr>
+            <tr>
+                <td>CHAPTER-1: INTRODUCTION</td>
+                <td>1</td>
+            </tr>
+            <tr>
+                <td>CHAPTER-2: LITERATURE SURVEY</td>
+                <td>2</td>
+            </tr>
+            <tr>
+                <td>CHAPTER-3: SYSTEM ANALYSIS</td>
+                <td>4</td>
+            </tr>
+            <tr>
+                <td>CHAPTER-4: SYSTEM REQUIREMENTS</td>
+                <td>6</td>
+            </tr>
+            <tr>
+                <td>CHAPTER-5: SYSTEM STUDY</td>
+                <td>8</td>
+            </tr>
+            <tr>
+                <td>CHAPTER-6: SYSTEM DESIGN</td>
+                <td>11</td>
+            </tr>
+            <tr>
+                <td>CHAPTER-7: INPUT AND OUTPUT DESIGN</td>
+                <td>28</td>
+            </tr>
+            <tr>
+                <td>CHAPTER-8: IMPLEMENTATION</td>
+                <td>30</td>
+            </tr>
+            <tr>
+                <td>CHAPTER-9: SOFTWARE ENVIRONMENT</td>
+                <td>32</td>
+            </tr>
+            <tr>
+                <td>CHAPTER-10: RESULTS/DISCUSSIONS</td>
+                <td>58</td>
+            </tr>
+            <tr>
+                <td>CHAPTER-11: CONCLUSION</td>
+                <td>71</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="chapter">
+        <h2>CHAPTER-1: INTRODUCTION</h2>
+        <p>In the modern era of cloud computing, resource management is a critical challenge. The Intelligent Resource
+            Planning and Task Assignment System is designed to optimize the allocation of virtual resources (VMs) to
+            developers based on task requirements. By using intelligent logic, the system ensures that high-priority or
+            resource-intensive tasks are assigned to capable hardware, while smaller tasks are efficiently handled by
+            standard resources. This prevents resource wastage and enhances system performance.</p>
+        <p>The system features a dual-role architecture: Administrators manage the physical and virtual resource pools,
+            while Users (Developers) interact with the system to perform their tasks. A key innovation in this system is
+            the integration of file security through encryption, ensuring that project assets are protected while stored
+            in the cloud.</p>
+    </div>
+
+    <div class="chapter">
+        <h2>CHAPTER-2: LITERATURE SURVEY</h2>
+        <p>A literature survey of existing resource planning systems reveals several gaps in current implementations:
+        </p>
+        <ul>
+            <li><strong>Manual Allocation:</strong> Many legacy systems rely on manual intervention for task assignment,
+                leading to bottlenecks.</li>
+            <li><strong>Security Oversights:</strong> Frequently, file storage in resource planning tools lacks native
+                encryption, making them vulnerable to data breaches.</li>
+            <li><strong>Static Policies:</strong> Common systems use "First Come First Serve" (FCFS) logic without
+                considering the actual compute needs of the task.</li>
+        </ul>
+        <p>Our system addresses these by implementing rule-based intelligent assignment and mandatory file encryption.
+        </p>
+    </div>
+
+    <div class="chapter">
+        <h2>CHAPTER-3: SYSTEM ANALYSIS</h2>
+        <h3>3.1 Existing System</h3>
+        <p>Current systems often lack a cohesive link between security and resource planning. Developers must manually
+            pick a server, and security is often handled at a network level rather than an application level. This leads
+            to underutilization of expensive resources and higher operational costs.</p>
+        <h3>3.2 Proposed System</h3>
+        <p>The proposed system automates the selection process. It analyzes the type of project (IaaS, SaaS, PaaS) and
+            the size of the data involved to pick the best-fit Virtual Machine. Furthermore, it incorporates a custom
+            authentication system that bypasses default admin panels to provide a more tailored and secure user
+            experience.</p>
+    </div>
+
+    <div class="chapter">
+        <h2>CHAPTER-4: SYSTEM REQUIREMENTS</h2>
+        <h3>4.1 Functional Requirements</h3>
+        <ul>
+            <li>User Registration and Secure Login.</li>
+            <li>Role-Based Access Control (RBAC).</li>
+            <li>Admin control over VM lifecycle (Add/Update/Delete).</li>
+            <li>Intelligent VM recommendation during file upload.</li>
+            <li>Automated File Encryption and Decryption.</li>
+        </ul>
+        <h3>4.2 Non-Functional Requirements</h3>
+        <ul>
+            <li><strong>Performance:</strong> Fast response times for resource assignment.</li>
+            <li><strong>Security:</strong> All user data and files must be hashed or encrypted.</li>
+            <li><strong>Usability:</strong> A responsive UI for mobile and desktop access.</li>
+            <li><strong>Scalability:</strong> Ability to handle more VMs and users over time.</li>
+        </ul>
+    </div>
+
+    <div class="chapter">
+        <h2>CHAPTER-5: SYSTEM STUDY</h2>
+        <h3>5.1 Feasibility Study</h3>
+        <p>A thorough feasibility study was conducted across three main dimensions:</p>
+        <ul>
+            <li><strong>Technical Feasibility:</strong> The stack (Python Django, MySQL) is well-suited for
+                high-availability systems with complex data relations.</li>
+            <li><strong>Economic Feasibility:</strong> The open-source nature of the technologies used reduces licensing
+                costs.</li>
+            <li><strong>Operational Feasibility:</strong> The custom admin panel makes system operations straightforward
+                for even non-technical administrators.</li>
+        </ul>
+        <h3>5.2 Feasibility Analysis</h3>
+        <p>The analysis confirmed that the project can reach completion within the specified deadline and provides
+            significant technical value over manual planning systems.</p>
+    </div>
+
+    <div class="chapter">
+        <h2>CHAPTER-6: SYSTEM DESIGN</h2>
+        <h3>6.1 SYSTEM ARCHITECTURE</h3>
+        <div class="diagram-box">[System Architecture Diagram: Client <-> Django Application <-> MySQL Database |
+                    Encryption Utility]</div>
+        <h3>6.2 UML DIAGRAMS</h3>
+        <p>The system logic is represented by several UML diagrams below:</p>
+        <h4>6.2.1 Use Case Diagram</h4>
+        <div class="diagram-box">[Use Case: Admin manages VMs, User uploads/downloads files]</div>
+        <h4>6.2.2 Class Diagram</h4>
+        <div class="diagram-box">[Classes: CustomUser, VM, Project, FileModel, ActivityLog]</div>
+        <h4>6.2.3 Sequence Diagram</h4>
+        <div class="diagram-box">[Sequence: User -> Upload Request -> System recommends VM -> Encryption -> Storage ->
+            Feedback]</div>
+        <h4>6.2.8 ER Diagram</h4>
+        <div class="diagram-box">[Relationships: User has many Projects, Project assigned one VM, File belongs to User
+            and VM]</div>
+        <h3>6.2.9 Data Dictionary</h3>
+        <p>Key models define the storage structure of the system, including field types for User (Email, Role), VM (CPU,
+            RAM), and File (Encrypted Path, Size).</p>
+    </div>
+
+    <div class="chapter">
+        <h2>CHAPTER-7: INPUT AND OUTPUT DESIGN</h2>
+        <h3>7.1 Input Design</h3>
+        <p>Inputs are collected through strictly validated Bootstrap 5 forms. Key inputs include user credentials,
+            project metadata, and binary file uploads.</p>
+        <h3>7.2 Output Design</h3>
+        <p>Outputs are presented through dynamic dashboards using Table views for record lists and Chart.js for
+            visualizing resource distribution.</p>
+    </div>
+
+    <div class="chapter">
+        <h2>CHAPTER-8: IMPLEMENTATION</h2>
+        <h3>8.1 Modules</h3>
+        <p>The system is modularized into several Django apps:</p>
+        <ul>
+            <li><strong>Accounts:</strong> Handles custom authentication.</li>
+            <li><strong>Files:</strong> Manages the storage and encryption logic.</li>
+            <li><strong>VM Management:</strong> Admin-only module for infrastructure control.</li>
+            <li><strong>Panels:</strong> User and Admin specific dashboards.</li>
+        </ul>
+    </div>
+
+    <div class="chapter">
+        <h2>CHAPTER-9: SOFTWARE ENVIRONMENT</h2>
+        <p><strong>Primary Language:</strong> Python 3.10.0+</p>
+        <p><strong>Framework:</strong> Django 4.0.0</p>
+        <p><strong>Database:</strong> MySQL 8.0</p>
+        <p><strong>Security:</strong> Fernet Symmetric Encryption via Cryptography library (v36.0.0+).</p>
+    </div>
+
+    <div class="chapter">
+        <h2>CHAPTER-10: RESULTS/DISCUSSIONS</h2>
+        <h3>10.1 System Testing</h3>
+        <p>The system underwent unit testing for the encryption utility and integration testing for the VM
+            recommendation module. All tests passed, ensuring data integrity during storage and retrieval.</p>
+        <h3>10.2 Output Screens</h3>
+        <p>The dashboard displays color-coded cards for high-level stats and an interactive doughnut chart for resource
+            usage.</p>
+    </div>
+
+    <div class="chapter">
+        <h2>CHAPTER-11: CONCLUSION</h2>
+        <h3>11.1 Conclusion</h3>
+        <p>The project successfully demonstrates an "Intelligent" approach to resource planning. By combining
+            compute-aware allocation with mandatory file encryption, we have created a secure and efficient task
+            assignment platform.</p>
+        <h3>11.2 Future Scope</h3>
+        <p>In the future, the recommendation engine could be upgraded to use Machine Learning models that predict task
+            resource requirements based on previous execution logs, further minimizing idle resource time.</p>
+    </div>
+
+</body>
+
+</html>

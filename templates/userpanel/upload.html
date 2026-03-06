@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}Upload File - Resource System{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Upload New File</h1>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6 offset-md-3">
+        <div class="card p-4">
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label class="form-label">Project Type</label>
+                    <select name="project_type" class="form-select" required>
+                        <option value="" selected disabled>Choose type...</option>
+                        <option value="IaaS">IaaS (Infrastructure)</option>
+                        <option value="SaaS">SaaS (Software)</option>
+                        <option value="PaaS">PaaS (Platform)</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Select VM</label>
+                    <select name="vm" class="form-select" required>
+                        <option value="" selected disabled>Choose VM...</option>
+                        {% for vm in vms %}
+                        <option value="{{ vm.id }}">{{ vm.vm_name }} ({{ vm.cpu }} CPU, {{ vm.ram }} RAM, {{ vm.disk }}
+                            Disk)</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Select File</label>
+                    <input type="file" name="file" class="form-control" required>
+                    <div class="form-text">File will be encrypted before storing.</div>
+                </div>
+                <div class="alert alert-info py-2">
+                    <small><i class="fas fa-info-circle"></i> After upload, an Admin will review and approve your
+                        request.</small>
+                </div>
+                <div class="d-grid gap-2 mt-4">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-upload"></i> Upload & Encrypt
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

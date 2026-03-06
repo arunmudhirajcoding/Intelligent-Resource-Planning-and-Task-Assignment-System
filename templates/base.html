@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Intelligent Resource Planning{% endblock %}</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            color: #0d6efd !important;
+        }
+
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary {
+            border-radius: 10px;
+            padding: 10px 20px;
+        }
+
+        .sidebar {
+            height: 100vh;
+            background-color: #212529;
+            color: white;
+            padding-top: 20px;
+        }
+
+        .sidebar a {
+            color: #dee2e6;
+            text-decoration: none;
+            padding: 10px 20px;
+            display: block;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background-color: #343a40;
+            color: white;
+        }
+
+        .sidebar i {
+            margin-right: 10px;
+        }
+
+        .main-content {
+            padding: 20px;
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+    <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+</head>
+
+<body>
+
+    {% if request.user.is_authenticated %}
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav class="col-md-3 col-lg-2 d-md-block sidebar collapse">
+                <div class="position-sticky">
+                    <h5 class="text-center mb-4">Resource System</h5>
+                    {% if request.user.role == 'admin' %}
+                    <a href="{% url 'admin_dashboard' %}"><i class="fas fa-tachometer-alt"></i> Admin Dashboard</a>
+                    <a href="{% url 'user_management' %}"><i class="fas fa-users"></i> Users</a>
+                    <a href="{% url 'vm_management' %}"><i class="fas fa-server"></i> VM Management</a>
+                    <a href="{% url 'pending_approvals' %}"><i class="fas fa-check-circle"></i> File Approvals</a>
+                    {% else %}
+                    <a href="{% url 'user_dashboard' %}"><i class="fas fa-home"></i> Dashboard</a>
+                    <a href="{% url 'upload_file' %}"><i class="fas fa-upload"></i> Upload File</a>
+                    <a href="{% url 'view_files' %}"><i class="fas fa-file-alt"></i> My Files</a>
+                    {% endif %}
+                    <a href="{% url 'settings' %}"><i class="fas fa-cog"></i> Settings</a>
+                    <hr>
+                    <a href="{% url 'logout' %}" class="text-danger"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 main-content">
+                <nav class="navbar navbar-expand-lg navbar-light bg-light mb-4 rounded shadow-sm">
+                    <div class="container-fluid">
+                        <span class="navbar-text">
+                            Welcome, <strong>{{ request.user.name }}</strong> ({{ request.user.role|capfirst }})
+                        </span>
+                    </div>
+                </nav>
+
+                {% if messages %}
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                {% endfor %}
+                {% endif %}
+
+                {% block content %}{% endblock %}
+            </main>
+        </div>
+    </div>
+    {% else %}
+    {% if messages %}
+    <div class="container mt-3">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% block auth_content %}{% endblock %}
+    {% endif %}
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    {% block extra_js %}{% endblock %}
+<div>
+    {% if messages %}
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    {% for message in messages %}
+        Swal.fire({
+            title: "{{ message.tags|title }}",
+            text: "{{ message }}",
+            icon: "{{ message.tags }}",
+            confirmButtonText: "OK",
+            confirmButtonColor: "#0d6efd",
+            background: "#fff",
+            showClass: {
+                popup: 'animate__animated animate__zoomIn'
+            },
+            hideClass: {
+                popup: 'animate__animated animate__zoomOut'
+            }
+        });
+    {% endfor %}
+});
+</script>
+{% endif %}
+</div>
+    
+</body>
+
+</html>

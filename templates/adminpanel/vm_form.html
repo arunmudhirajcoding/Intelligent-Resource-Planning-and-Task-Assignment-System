@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Add VM - Admin Panel{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Configure New Virtual Machine</h1>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6 offset-md-3">
+        <div class="card p-4">
+            <form method="post">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label class="form-label">VM Name</label>
+                    <input type="text" name="name" class="form-control" placeholder="e.g., Azure-VM-01" required>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">CPU Cores</label>
+                        <input type="text" name="cpu" class="form-control" placeholder="e.g., 4 Cores" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">RAM</label>
+                        <input type="text" name="ram" class="form-control" placeholder="e.g., 16 GB" required>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Disk Storage</label>
+                        <input type="text" name="disk" class="form-control" placeholder="e.g., 500 GB" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Network Speed</label>
+                        <input type="text" name="network" class="form-control" placeholder="e.g., 1 Gbps" required>
+                    </div>
+                </div>
+                <div class="d-grid gap-2 mt-4">
+                    <button type="submit" class="btn btn-primary">Create VM</button>
+                    <a href="{% url 'vm_management' %}" class="btn btn-outline-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

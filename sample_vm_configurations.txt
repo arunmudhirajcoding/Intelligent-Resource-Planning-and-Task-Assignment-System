@@ -1,0 +1,31 @@
+Sample Virtual Machines Configuration
+
+1.  VM Name: Compute-VM-01 CPU Cores: 16 RAM: 16 GB Disk Storage: 500 GB
+    Network Speed: 1 Gbps
+
+2.  VM Name: Memory-VM-01 CPU Cores: 8 RAM: 64 GB Disk Storage: 1 TB
+    Network Speed: 2 Gbps
+
+3.  VM Name: Balanced-VM-01 CPU Cores: 8 RAM: 32 GB Disk Storage: 750 GB
+    Network Speed: 1 Gbps
+
+4.  VM Name: Basic-VM-01 CPU Cores: 4 RAM: 8 GB Disk Storage: 250 GB
+    Network Speed: 500 Mbps
+
+5.  VM Name: AI-Processing-VM CPU Cores: 32 RAM: 128 GB Disk Storage: 2
+    TB Network Speed: 10 Gbps
+
+6.  VM Name: DevOps-VM-01 CPU Cores: 12 RAM: 24 GB Disk Storage: 600 GB
+    Network Speed: 1 Gbps
+
+7.  VM Name: Data-Analytics-VM CPU Cores: 24 RAM: 96 GB Disk Storage: 2
+    TB Network Speed: 5 Gbps
+
+8.  VM Name: Web-App-VM CPU Cores: 6 RAM: 16 GB Disk Storage: 400 GB
+    Network Speed: 1 Gbps
+
+9.  VM Name: Microservices-VM CPU Cores: 10 RAM: 32 GB Disk Storage: 800
+    GB Network Speed: 2 Gbps
+
+10. VM Name: Testing-VM CPU Cores: 4 RAM: 12 GB Disk Storage: 300 GB
+    Network Speed: 500 Mbps
